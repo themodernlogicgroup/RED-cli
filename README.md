@@ -4,9 +4,9 @@ Scope-enforced external attack-surface monitoring from [The Modern Logic Group](
 R.E.D finds what you have exposed to the internet, ranks it by how likely it is to be exploited, routes it to the
 right owner, and keeps an audit trail you can hand to your SOC 2 auditor.
 
-![R.E.D terminal demo](docs/demo.gif)
+![R.E.D terminal demo](https://raw.githubusercontent.com/themodernlogicgroup/RED-cli/main/docs/demo.gif)
 
-[Watch the MP4](docs/demo.mp4) · [asciinema cast](docs/demo.cast)
+[Watch the MP4](https://github.com/themodernlogicgroup/RED-cli/blob/main/docs/demo.mp4) · [asciinema cast](https://github.com/themodernlogicgroup/RED-cli/blob/main/docs/demo.cast)
 
 ```bash
 pip install tmlg-red
