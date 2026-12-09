@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tmlg-red"
+version = "0.1.0"
+description = "R.E.D (Recon, Exposure, Defense): scope-enforced external attack-surface monitoring CLI by The Modern Logic Group"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "The Modern Logic Group" }]
+keywords = ["security", "attack-surface", "asm", "recon", "threat-intel", "soc2", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = [
+  "rich>=13.0",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://www.themodernlogicgroup.com/red"
+Source = "https://github.com/themodernlogicgroup/red-cli"
+
+[project.scripts]
+red = "tmlg_red.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tmlg_red"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
