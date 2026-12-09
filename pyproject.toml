@@ -31,7 +31,7 @@ dev = ["pytest>=7"]
 
 [project.urls]
 Homepage = "https://www.themodernlogicgroup.com/red"
-Source = "https://github.com/themodernlogicgroup/red-cli"
+Source = "https://github.com/themodernlogicgroup/RED-cli"
 
 [project.scripts]
 red = "tmlg_red.cli:main"

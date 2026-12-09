@@ -1,6 +1,6 @@
 # Publishes to PyPI on a GitHub release using PyPI Trusted Publishing (no API token stored).
 # One-time setup on pypi.org (account: themodernlogicgroup): add a pending publisher for
-# project "tmlg-red", owner "themodernlogicgroup", repo "red-cli", workflow "publish.yml", environment "pypi".
+# project "tmlg-red", owner "themodernlogicgroup", repo "RED-cli", workflow "publish.yml", environment "pypi".
 name: publish
 on:
   release:
