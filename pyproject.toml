@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tmlg-red"
-version = "0.1.0"
+version = "0.1.1"
 description = "R.E.D (Recon, Exposure, Defense): scope-enforced external attack-surface monitoring CLI by The Modern Logic Group"
 readme = "README.md"
 license = { text = "MIT" }
