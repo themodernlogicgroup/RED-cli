@@ -259,7 +259,7 @@ def cmd_intel(a) -> int:
             if fc:
                 try:
                     for actor in fc.actors(cve=c, max_pages=1)[:5]:
-                        console.print(f"   [magenta]actor[/] {actor.get('name')} ({actor.get('country') or '?'})")
+                        console.print(f"   [magenta]actor[/] {actor.get('name')} ({actor.get('country') or actor.get('sponsor') or '?'})")
                 except FalconCoreError as e:
                     console.print(f"   [dim]{e}[/]")
         console.print(f"[dim]KEV source: {intel.kev_source}[/]")
@@ -272,11 +272,12 @@ def cmd_intel(a) -> int:
     try:
         if a.what == "actor":
             q = " ".join(a.values) or None
-            rows = [fc.actor(q)] if q and " " not in q and q.islower() and _try_actor(fc, q) else fc.actors(q=q)
+            one = _get_actor(fc, q) if q and " " not in q else None  # ids and aliases, e.g. apt28, sofacy
+            rows = [one] if one else fc.actors(q=q)
             for r in rows[:a.limit]:
                 aka = ", ".join((r.get("aliases") or [])[:4])
-                console.print(f"[bold]{r.get('name')}[/] [dim]{r.get('id')}[/]  {r.get('country') or ''}  "
-                              f"{r.get('motivation') or ''}")
+                console.print(f"[bold]{r.get('name')}[/] [dim]{r.get('id')}[/]  {r.get('country') or r.get('sponsor') or ''}  "
+                              f"{r.get('motivation') or ''} {r.get('mitre_id') or ''}")
                 if aka:
                     console.print(f"   aka {aka}")
                 if r.get("cves"):
@@ -292,12 +293,13 @@ def cmd_intel(a) -> int:
     return 0
 
 
-def _try_actor(fc: FalconCore, actor_id: str) -> bool:
+def _get_actor(fc: FalconCore, actor_id: str) -> dict | None:
     try:
-        fc.actor(actor_id)
-        return True
-    except FalconCoreError:
-        return False
+        return fc.actor(actor_id.lower())
+    except FalconCoreError as e:
+        if "404" in str(e) or "not found" in str(e).lower():
+            return None
+        raise
 
 
 # ---------------------------------------------------------------------------- audit/evidence/notify

@@ -79,3 +79,13 @@ def test_scan_enriches_with_falconcore(lab_scope, fake_fc, monkeypatch):
     assert any("apt28" in i for i in vpn["intel"])
     staging = [f for f in run["findings"] if f["host"] == "staging.acme-lab.test"]
     assert all(any("apt28" in i for i in f["intel"]) for f in staging)
+
+
+def test_cli_actor_by_alias(fake_fc, monkeypatch, tmp_path, capsys):
+    from tmlg_red.cli import main
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("FALCONCORE_API_KEY", "fcn_live_test")
+    monkeypatch.setenv("FALCONCORE_API_URL", fake_fc)
+    assert main(["intel", "actor", "apt28"]) == 0
+    assert "APT28" in capsys.readouterr().out
+    assert main(["intel", "actor", "fancy", "bear"]) == 0

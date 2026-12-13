@@ -65,10 +65,14 @@ class FalconCore:
             if e.code == 429 and retries > 0:
                 time.sleep(min(int(e.headers.get("Retry-After", "2") or 2), 30))
                 return self._call(method, path, params=params, body=body, retries=retries - 1)
+            try:  # API errors look like {"error": {"code", "message"}}
+                detail = json.loads(e.read().decode("utf-8", "replace")).get("error", {}).get("message")
+            except Exception:
+                detail = None
             msg = {401: "invalid FalconCore API key",
                    402: "your FalconCore plan does not include this feature",
                    403: "your FalconCore plan does not include this feature",
-                   429: "FalconCore rate limit reached"}.get(e.code, f"FalconCore API error {e.code}")
+                   429: "FalconCore rate limit reached"}.get(e.code, f"FalconCore API error {e.code}" + (f": {detail}" if detail else ""))
             err = msg
             raise FalconCoreError(msg) from None
         except (urllib.error.URLError, OSError, ValueError) as e:
