@@ -286,7 +286,9 @@ def cmd_intel(a) -> int:
                     console.print(f"   TTPs: {', '.join(r['ttps'][:8])}")
         elif a.what == "news":
             for n in fc.news(since=a.since, limit=a.limit, cve=a.cve, actor=a.actor):
-                console.print(f"[dim]{n.get('published_at', '')[:10]}[/] {n.get('title')}  [dim]{n.get('url')}[/]")
+                url = n.get("url") or ""
+                link = url if url.startswith(("http://", "https://")) else (n.get("source") or "")
+                console.print(f"[dim]{(n.get('published_at') or '')[:10]}[/] {n.get('title')}  [dim]{link}[/]")
     except FalconCoreError as e:
         err.print(f"[red]{e}[/]")
         return 2
